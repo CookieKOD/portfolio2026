@@ -10,93 +10,198 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍪</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Unbounded:wght@600;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-  <a class="skip" href="#projets">Aller aux projets</a>
+  <a class="skip" href="#projets" data-i18n="skip">Aller aux projets</a>
+  <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
 
-  <header class="top">
+  <header class="top" id="top">
     <a class="brand" href="#" id="brand"></a>
-    <nav aria-label="Navigation principale">
-      <a href="#korai">Projet phare</a>
-      <a href="#projets">Projets</a>
-      <a href="#competences">Compétences</a>
-      <a href="#experience">Expérience</a>
-      <a href="#formation">Formation</a>
-      <a href="#contact">Contact</a>
+    <nav class="primary-nav" aria-label="Navigation principale" id="primary-nav">
+      <a href="#apropos" data-nav data-i18n="nav.about">À propos</a>
+      <a href="#korai" data-nav data-i18n="nav.featured">Projet phare</a>
+      <a href="#projets" data-nav data-i18n="nav.projects">Projets</a>
+      <a href="#competences" data-nav data-i18n="nav.skills">Compétences</a>
+      <a href="#experience" data-nav data-i18n="nav.experience">Expérience</a>
+      <a href="#formation" data-nav data-i18n="nav.formation">Formation</a>
+      <a href="#contact" data-nav data-i18n="nav.contact">Contact</a>
     </nav>
+    <div class="top-actions">
+      <button class="theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false" data-i18n-aria="aria.themeSwitch" aria-label="Activer le mode sombre">
+        <span class="theme-switch-thumb" aria-hidden="true">
+          <svg class="theme-switch-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>
+          <svg class="theme-switch-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></svg>
+        </span>
+      </button>
+      <button class="lang-switch" id="lang-switch" type="button" role="switch" aria-checked="false" data-i18n-aria="aria.langSwitch" aria-label="Changer la langue du site">
+        <span class="lang-switch-track" aria-hidden="true"><span class="lang-switch-thumb"></span></span>
+        <span class="lang-switch-label lang-fr" aria-hidden="true">FR</span>
+        <span class="lang-switch-label lang-en" aria-hidden="true">EN</span>
+      </button>
+      <a class="icon-link" id="nav-github" href="#" target="_blank" rel="noopener" data-i18n-aria="aria.github" aria-label="Profil GitHub"></a>
+      <a class="icon-link" id="nav-linkedin" href="#" target="_blank" rel="noopener" data-i18n-aria="aria.linkedin" aria-label="Profil LinkedIn"></a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" data-i18n-aria="aria.openMenu" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="hero-name">
-      <div class="hero-id">
-        <img id="avatar" alt="" width="72" height="72" />
-        <p id="hero-meta" class="hero-meta"></p>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marquee-track"></div>
       </div>
-      <h1 id="hero-name"></h1>
-      <p id="hero-title" class="hero-title"></p>
-      <p id="hero-pitch" class="hero-pitch"></p>
+      <div class="hero-grid">
+        <div class="hero-main">
+          <div class="hero-id">
+            <img id="avatar" alt="" width="64" height="64" />
+            <div>
+              <p class="hero-meta" id="hero-meta"></p>
+              <p class="hero-loc" id="hero-loc"></p>
+            </div>
+          </div>
+          <h1 id="hero-name"></h1>
+          <p id="hero-title" class="hero-title"><span id="hero-title-text"></span></p>
+          <p id="hero-pitch" class="hero-pitch"></p>
+          <p id="hero-availability" class="hero-availability" hidden>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="hero-availability-text"></span>
+          </p>
 
-      <div class="ask">
-        <label for="query" class="ask-label">Cherchez dans mes projets par technologie ou domaine</label>
-        <div class="ask-box">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <input id="query" type="search" placeholder="RAG, Scala, vision, Power BI…" autocomplete="off" />
+          <div class="hero-cta">
+            <a class="btn btn-solid" id="hero-github" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.02 3.26 9.28 7.78 10.78.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.17.69-3.84-1.34-3.84-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.33.95.1-.74.4-1.25.72-1.54-2.53-.29-5.19-1.27-5.19-5.63 0-1.24.44-2.26 1.17-3.06-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.17a10.9 10.9 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.23 2.75.12 3.04.73.8 1.16 1.82 1.16 3.06 0 4.37-2.67 5.33-5.21 5.62.41.36.77 1.06.77 2.15 0 1.55-.01 2.8-.01 3.18 0 .3.2.66.79.55A10.53 10.53 0 0 0 23.5 12c0-6.27-5.23-11.5-11.5-11.5Z"/></svg>
+              <span data-i18n="cta.github">GitHub</span>
+            </a>
+            <a class="btn btn-ghost" id="hero-linkedin" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.8 0 0 .78 0 1.75v20.5C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.75V1.75C24 .78 23.2 0 22.22 0Z"/></svg>
+              <span data-i18n="cta.linkedin">LinkedIn</span>
+            </a>
+          </div>
+
+          <div class="ask">
+            <label for="query" class="ask-label" data-i18n="ask.label">Cherchez dans mes projets par technologie ou domaine</label>
+            <div class="ask-box glass">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input id="query" type="search" placeholder="RAG, Scala, vision, Power BI…" data-i18n-ph="ask.placeholder" autocomplete="off" />
+            </div>
+            <div class="chips" id="chips" role="group" aria-label="Recherches suggérées"></div>
+          </div>
         </div>
-        <div class="chips" id="chips" role="group" aria-label="Recherches suggérées"></div>
+
+        <aside class="hero-card glass" aria-label="En un coup d'œil">
+          <p class="hero-card-kicker" data-i18n="hero.availabilityKicker">Disponibilités</p>
+          <ul id="hero-availability-list" class="hero-availability-list"></ul>
+          <p class="hero-card-kicker hero-card-kicker-2" data-i18n="hero.kicker">En un coup d'œil</p>
+          <ul id="hero-stats" class="hero-stats"></ul>
+        </aside>
       </div>
+      <a class="scroll-cue" href="#korai" data-i18n-aria="aria.scroll" aria-label="Défiler vers le projet phare">
+        <span data-i18n="scroll.label">Défiler</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v15M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
     </section>
 
-    <section id="korai" class="featured" aria-labelledby="korai-title"></section>
-
-    <section id="projets" class="projects" aria-labelledby="projets-title">
-      <div class="section-head">
-        <h2 id="projets-title">Projets</h2>
-        <p id="result-count" class="result-count" aria-live="polite"></p>
+    <section id="apropos" class="chapter about" aria-labelledby="apropos-title">
+      <div class="chapter-head">
+        <span class="chapter-icon" data-icon="compass" aria-hidden="true"></span>
+        <h2 id="apropos-title" data-i18n="chapter.about">À propos</h2>
       </div>
+      <div id="about-body" class="about-body"></div>
+    </section>
+
+    <section id="korai" class="chapter chapter-ink featured" aria-labelledby="korai-title"></section>
+
+    <section id="projets" class="chapter projects" aria-labelledby="projets-title">
+      <div class="chapter-head">
+        <span class="chapter-icon" data-icon="grid" aria-hidden="true"></span>
+        <div>
+          <h2 id="projets-title" data-i18n="chapter.projects">Projets</h2>
+          <p id="result-count" class="result-count" aria-live="polite"></p>
+        </div>
+      </div>
+      <div id="filter-tabs" class="filter-tabs" role="group" aria-label="Filtrer les projets par catégorie"></div>
       <ol id="project-list" class="project-list"></ol>
-      <p id="empty" class="empty" hidden>Aucun projet ne correspond à cette recherche. Essayez un terme plus large comme « python » ou effacez la recherche.</p>
+      <p id="empty" class="empty" hidden data-i18n="empty.message">Aucun projet ne correspond à cette recherche. Essayez un terme plus large comme « python » ou effacez la recherche.</p>
       <details class="others">
-        <summary>Autres réalisations (développement web et logiciel)</summary>
+        <summary>
+          <span class="others-chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+          <span data-i18n="others.summary">Autres réalisations (développement web et logiciel)</span>
+        </summary>
         <ul id="others"></ul>
       </details>
     </section>
 
-    <section id="competences" class="skills" aria-labelledby="skills-title">
-      <h2 id="skills-title">Compétences</h2>
+    <section id="competences" class="chapter skills" aria-labelledby="skills-title">
+      <div class="chapter-head">
+        <span class="chapter-icon" data-icon="radar" aria-hidden="true"></span>
+        <h2 id="skills-title" data-i18n="chapter.skills">Compétences</h2>
+      </div>
       <div id="skills" class="skills-grid"></div>
       <div id="learning-wrap" class="learning-wrap">
-        <h3 class="learning-title">Notions complémentaires, en cours d'approfondissement</h3>
+        <h3 class="learning-title" data-i18n="learning.title">Notions complémentaires, en cours d'approfondissement</h3>
         <ul id="learning" class="learning-list"></ul>
       </div>
     </section>
 
-    <section id="experience" class="timeline" aria-labelledby="experience-title">
-      <h2 id="experience-title">Expérience professionnelle</h2>
-      <ol id="experience-list"></ol>
+    <section id="experience" class="chapter chapter-ink timeline" aria-labelledby="experience-title">
+      <div class="chapter-head">
+        <span class="chapter-icon" data-icon="briefcase" aria-hidden="true"></span>
+        <h2 id="experience-title" data-i18n="chapter.experience">Expérience professionnelle</h2>
+      </div>
+      <ol id="experience-list" class="timeline-list"></ol>
     </section>
 
-    <section id="formation" class="timeline timeline-formation" aria-labelledby="formation-title">
-      <h2 id="formation-title">Formation</h2>
-      <ol id="formation-list"></ol>
-      <h3 class="cert-title">Certifications</h3>
+    <section id="formation" class="chapter timeline timeline-formation" aria-labelledby="formation-title">
+      <div class="chapter-head">
+        <span class="chapter-icon" data-icon="cap" aria-hidden="true"></span>
+        <h2 id="formation-title" data-i18n="chapter.formation">Formation</h2>
+      </div>
+      <ol id="formation-list" class="timeline-list"></ol>
+      <h3 class="cert-title" data-i18n="cert.title">Certifications</h3>
       <ul id="certs" class="certs"></ul>
       <div id="distinctions-wrap">
-        <h3 class="cert-title">Distinctions</h3>
+        <h3 class="cert-title" data-i18n="dist.title">Distinctions</h3>
         <ul id="distinctions" class="certs"></ul>
       </div>
     </section>
 
-    <section id="contact" class="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Travaillons ensemble</h2>
-      <p>Ouverte aux postes d'ingénieure IA, data scientist ou ML engineer, et aux collaborations de recherche en IA appliquée à la santé.</p>
-      <div id="contact-links" class="contact-links"></div>
+    <section id="contact" class="chapter contact" aria-labelledby="contact-title">
+      <div class="contact-card glass">
+        <span class="chapter-icon" data-icon="paperplane" aria-hidden="true"></span>
+        <h2 id="contact-title" data-i18n="contact.title">Travaillons ensemble</h2>
+        <p id="contact-note"></p>
+        <div id="contact-links" class="contact-links"></div>
+      </div>
     </section>
   </main>
 
-  <footer class="foot"><p id="foot"></p></footer>
+  <footer class="foot">
+    <p id="foot"></p>
+    <p class="foot-signature" id="foot-signature"></p>
+    <div class="foot-links" id="foot-links"></div>
+  </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="bg.js" defer></script>
   <script src="data.js"></script>
   <script src="script.js"></script>
 </body>
