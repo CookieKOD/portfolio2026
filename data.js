@@ -46,7 +46,7 @@ window.PORTFOLIO = {
     about: [
       "Je suis arrivée à l'IA par le génie logiciel : un DST puis une Licence en Génie Logiciel et Systèmes d'Information à l'ESP/UCAD, avant de me spécialiser en Master Intelligence Artificielle & Big Data. Cette base explique ma façon de travailler , je pense d'abord en systèmes et en données avant de penser en modèles.",
       "Sur chaque projet, je garde le même fil : comprendre le besoin métier avec les utilisateurs avant de coder, construire une solution qui tient en production (API, base de données, intégration), puis tester et ajuster avec de vrais retours de terrain. C'est ce que j'ai fait chez SENELEC et Sonatel sur des API d'entreprise, et c'est ce que j'applique aujourd'hui à l'IA appliquée à la santé.",
-      "Mon travail actuel porte sur KORAI, un assistant clinique qui combine vision par ordinateur et RAG médical pour les consultations ORL du CHU de Fann. En parallèle, j'approfondis les architectures multi-agents et le Model Context Protocol, pour construire des systèmes d'IA qui collaborent plutôt que de simples modèles isolés.",
+      "Mon dernier stage a porté sur KORAI, un assistant clinique qui combine vision par ordinateur et RAG médical pour les consultations ORL du CHU de Fann. En parallèle, j'approfondis les architectures multi-agents et le Model Context Protocol, pour construire des systèmes d'IA qui collaborent plutôt que de simples modèles isolés.",
       "À moyen terme, je veux évoluer vers des rôles d'ingénieure IA appliquée sur des produits à impact réel dans les domaines de la santé, de l'éducation, du secteur public , des entreprises tout en restant proche des utilisateurs finaux. Je suis ouverte au télétravail, à l'hybride ou au présentiel, au Sénégal comme à l'international.",
     ],
 
@@ -61,7 +61,7 @@ window.PORTFOLIO = {
 
     featured: {
       icon: "pulse",
-      name: "KORAI ORL",
+      name: "KORAI",
       subtitle: "Assistant clinique IA pour les consultations ORL",
       context: "Mémoire de Master, DiCentre4AI × service ORL du CHU de Fann",
       summary:
