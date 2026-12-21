@@ -233,6 +233,7 @@ window.PORTFOLIO = {
       { name: "Python Essentials", by: "Cisco" },
       { name: "AI Explorer", by: "Founderz" },
       { name: "AI Maker", by: "Founderz" },
+      { name: "AI Architect", by: "Founderz" },
     ],
 
     contactNote: "Ouverte aux postes d'ingénieure IA, data scientist ou ML engineer, en présentiel, hybride ou à distance, et aux collaborations de recherche en IA appliquée à la santé.",
