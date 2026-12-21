@@ -437,6 +437,7 @@ window.PORTFOLIO = {
       { name: "Python Essentials", by: "Cisco" },
       { name: "AI Explorer", by: "Founderz" },
       { name: "AI Maker", by: "Founderz" },
+      { name: "AI Architect", by: "Founderz" },
     ],
 
     contactNote: "Open to roles as an AI engineer, data scientist or ML engineer — on-site, hybrid or remote — and to research collaborations in AI applied to healthcare.",
