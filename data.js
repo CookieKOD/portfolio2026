@@ -92,13 +92,14 @@ window.PORTFOLIO = {
       {
         icon: "agents",
         category: "agents-llm",
-        name: "Solution multi-agents sur Microsoft Foundry",
+        name: "GridPilot : assistant multi-agents pour les incidents électriques",
         year: "2026",
         tags: ["agents", "llm", "cloud"],
         summary:
           "Projet final de la formation AI Agent Architect : conception d'une solution multi-agents orientée production sur Microsoft Foundry, après une série de labs sur la construction, la supervision, l'évaluation et le déploiement de workflows agentiques.",
         stack: ["Microsoft Foundry", "Azure AI", "Agents", "Python"],
-        repo: "https://github.com/cookieKOD/Agent-Architect-Final-Project",
+        repo: "https://github.com/cookieKOD/gridpilot",
+        video: "https://youtu.be/B3XeD6KyFmE",
         extra: { label: "Labs du hackathon", url: "https://github.com/cookieKOD/FrontierWeekHack-AI-Architect" },
       },
       {
