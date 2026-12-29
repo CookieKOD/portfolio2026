@@ -89,6 +89,18 @@ window.PORTFOLIO = {
     },
 
     projects: [
+       {
+        icon: "doc",
+        category: "agents-llm",
+        name: "Assistant documentaire sur les rapports de la BCEAO",
+        year: "2026",
+        tags: ["rag", "llm", "nlp", "finance", "evaluation", "BCEAO", "UEMOA"],
+        summary:
+          "Chatbot RAG qui répond à des questions sur cinq rapports publics de la BCEAO et cite la page d'origine. Recherche hybride (mots-clés et embeddings) et refus de répondre sans source. Sur 20 questions de test, la bonne page figure dans les 5 premiers passages dans 85 % des cas, contre 70 % avec les mots-clés seuls. Projet personnel, sans lien officiel avec la BCEAO.",
+        stack: ["Python", "RAG", "BM25", "Sentence Transformers", "Gemini", "Streamlit", "pytest"],
+        repo: "https://github.com/cookieKOD/assistant-rapports-uemoa",
+      },
+      
       {
         icon: "agents",
         category: "agents-llm",
