@@ -111,7 +111,8 @@ window.PORTFOLIO = {
         summary:
           "Réalisé en stage chez SENELEC : API REST pour la collecte, le traitement et le stockage de signatures numériques, avec une base de données modélisée et optimisée, et une documentation Swagger/OpenAPI pour faciliter l'intégration et la maintenance par d'autres équipes.",
         stack: ["Express.js", "Node.js", "MySQL", "Swagger / OpenAPI"],
-        repo: "https://github.com/cookieKOD/SignAPI-project",
+        confidential: true,
+        
       },
       {
         icon: "network",
